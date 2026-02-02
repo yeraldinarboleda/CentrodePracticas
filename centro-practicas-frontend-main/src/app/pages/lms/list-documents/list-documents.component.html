@@ -1,0 +1,18 @@
+<div class="card">
+  <h3>Documentos almacenados</h3>
+
+  <button (click)="loadDocuments()">
+    Mostrar documentos
+  </button>
+
+  <ul *ngIf="documents.length > 0">
+    <li *ngFor="let doc of documents">
+      {{ doc.name }}
+      <button (click)="download(doc)">Descargar</button>
+    </li>
+  </ul>
+
+  <p *ngIf="documents.length === 0">
+    No hay documentos guardados
+  </p>
+</div>

@@ -1,0 +1,14 @@
+// 1. Bootstrap (SASS puro)
+@use "bootstrap/scss/bootstrap";
+
+// 2. Variables y estilos institucionales personalizados (debe ir ANTES de reglas CSS)
+@use 'styles/ucaldas' as ucaldas;
+@use 'styles/base' as base;
+@use 'styles/components' as components;
+@use 'styles/layout' as layout;
+
+// 3. Tipografía institucional (CSS puro)
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+// 4. Swiper (también CSS puro, se permite @import aún para librerías externas)
+@import 'swiper/css/bundle';

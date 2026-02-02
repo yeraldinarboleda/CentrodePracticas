@@ -1,0 +1,91 @@
+@use 'sass:color';
+
+.inicio-portada {
+  background: linear-gradient(to top, #fff1dd 0%, #fff4e5 100%);
+  min-height: calc(100vh - 120px); // altura total menos navbar y footer
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+
+  .container-xl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .contenido-texto {
+    flex: 1;
+    max-width: 530px;
+
+    h1 {
+      color: #00284d;
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #00284d;
+      line-height: 1.6;
+      font-weight: 500;
+
+      strong {
+        color: #00284d;
+        font-weight: 700;
+      }
+    }
+
+    .btn-unete {
+      background-color: #fdb813;
+      color: #00284d;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: 999px;
+      font-size: 1rem;
+      border: none;
+
+      &:hover {
+        background-color: color.adjust(#fdb813, $lightness: -5%);
+      }
+    }
+  }
+
+  .imagen-portada {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      object-position: 15% center;
+      border-radius: 50%;
+      border: 6px solid #fdb813;
+    }
+  }
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+
+    .container-xl {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .imagen-portada {
+      margin-top: 2rem;
+
+      img {
+        width: 240px;
+        height: 240px;
+        object-position: center;
+      }
+    }
+  }
+}

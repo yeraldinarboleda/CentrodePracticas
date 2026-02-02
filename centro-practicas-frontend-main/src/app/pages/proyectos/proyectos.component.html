@@ -1,0 +1,38 @@
+<section class="proyectos-container">
+  <h2 class="titulo-principal">Proyectos en acción</h2>
+
+  <div class="proyectos-grid">
+    <div
+      class="tarjeta-proyecto"
+      *ngFor="let proyecto of proyectos"
+      (click)="abrirDetalles(proyecto)"
+    >
+      <div class="imagen-contenedor">
+        <img
+          [src]="proyecto.imagen"
+          [alt]="proyecto.titulo"
+          class="imagen-proyecto"
+        />
+      </div>
+      <div class="contenido">
+        <span class="categoria">{{ proyecto.categoria }}</span>
+        <h3 class="titulo">{{ proyecto.titulo }}</h3>
+        <p class="descripcion">{{ proyecto.descripcion }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal con imagen personalizada -->
+  <div class="modal-overlay fade-in" *ngIf="proyectoActivo" (click)="cerrarDetalles()">
+    <div class="modal-contenido" (click)="$event.stopPropagation()">
+      <img
+        [src]="proyectoActivo.imagenModal"
+        [alt]="proyectoActivo.titulo"
+        class="modal-imagen"
+      />
+      <div class="modal-footer">
+        <button class="modal-cerrar" (click)="cerrarDetalles()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</section>

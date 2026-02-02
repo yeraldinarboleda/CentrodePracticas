@@ -1,0 +1,51 @@
+<h2 *ngIf="rol === 'estudiante'">Mis documentos</h2>
+<h2 *ngIf="rol === 'tutor'">Documentos pendientes de aprobación</h2>
+<div *ngIf="rol === 'estudiante'" style="margin-bottom:20px">
+
+  <h3>Subir documento</h3>
+
+  <input type="file" (change)="onFileSelected($event)" />
+  <select [(ngModel)]="tipoDocumento">
+    <option value="Cedula">Cédula</option>
+    <option value="Hoja de vida">Hoja de vida</option>
+    <option value="Carta">Carta de presentación</option>
+  </select>
+
+  <button (click)="subir()">Subir</button>
+
+</div>
+
+<table>
+  <tr>
+    <th>Archivo</th>
+    <th>Tipo</th>
+    <th>Estado</th>
+    <th *ngIf="rol === 'tutor'">Acciones</th>
+  </tr>
+
+  <tr *ngFor="let d of documentos">
+    <td>{{ d.nombreArchivo }}</td>
+    <td>{{ d.tipoDocumento }}</td>
+    <td>{{ d.estadoAprobacion }}</td>
+
+    <td *ngIf="rol === 'tutor'">
+      <button 
+        (click)="aprobar(d.id)" 
+        [disabled]="d.estadoAprobacion !== 'Pendiente'">
+        ✔
+      </button>
+
+      <button 
+        (click)="rechazar(d.id)" 
+        [disabled]="d.estadoAprobacion !== 'Pendiente'">
+        ❌
+      </button>
+    </td>
+
+    <td>
+      <a [href]="d.urlArchivo" target="_blank">
+        📄 {{ d.nombreArchivo }}
+      </a>
+    </td>
+  </tr>
+</table>

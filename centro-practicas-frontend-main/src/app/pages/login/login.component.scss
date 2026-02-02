@@ -1,0 +1,179 @@
+/* Fondo azul institucional a pantalla completa, sin scroll visible */
+.overlay-background {
+  height: 100vh;
+  width: 100vw;
+  background-color: #002856;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Tarjeta flotante centrada con layout compacto */
+.floating-card {
+  position: relative;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 40px 40px rgba(0, 0, 0, 0.25);
+  max-width: 450px;
+  width: 90%;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 2rem;
+  animation: floatIn 0.5s ease;
+}
+
+/* Animación de entrada visual */
+@keyframes floatIn {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Botón de cerrar (esquina superior derecha) */
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: white;
+  border: 2px solid #002856;
+  border-radius: 50%;
+  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  line-height: 24px;
+  text-align: center;
+  color: #002856;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f6b100;
+    color: black;
+  }
+}
+
+/* Contenedor del formulario */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+
+  h2 {
+    color: #002856;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    margin-top: 1rem;
+  }
+
+  .subtitle {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: #444;
+  }
+
+  label {
+    font-weight: 500;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    display: block;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.55rem;
+    border-radius: 0.4rem;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+  }
+
+  /* Contenedor del campo de contraseña con botón flotante */
+  .password-wrapper {
+    position: relative;
+
+    input {
+      padding-right: 1.8rem;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 0.25rem;
+      right: 0.5rem;
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  }
+
+  /* Botones principales del formulario */
+  .btn-ingresar,
+  .btn-email {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 1.5rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .btn-ingresar {
+    margin-top: 1rem;
+    background-color: #f6b100;
+    color: black;
+    border: none;
+  }
+
+  .btn-email {
+    margin-top: 0.6rem;
+    background-color: #002856;
+    color: white;
+    border: none;
+  }
+
+  /* Enlace a recuperación de contraseña */
+  .forgot-link {
+    font-size: 0.75rem;
+    margin-top: 0.8rem;
+    text-align: center;
+
+    a {
+      color: #002856;
+      text-decoration: underline;
+
+      &:hover {
+        color: #f6b100;
+      }
+    }
+  }
+
+  /* Logo inferior institucional */
+  .logo {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+
+    img {
+      height: 36px;
+      object-fit: contain;
+    }
+  }
+
+  /* Mensajes de error bajo inputs */
+  .error {
+    color: #d10000;
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+  }
+}

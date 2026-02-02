@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.main-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Se aplica solo cuando está activa la clase general */
+.nosotros-layout {
+  background-color: #00284d; // azul institucional
+}

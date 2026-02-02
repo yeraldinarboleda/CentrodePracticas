@@ -1,0 +1,68 @@
+<div class="overlay-background">
+  <div class="floating-card">
+    <!-- Botón para cerrar y volver al inicio -->
+    <button class="close-button" (click)="cerrar()">✕</button>
+
+    <!-- Formulario de inicio de sesión -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-section">
+      <!-- Encabezado -->
+      <h2>Ingresa</h2>
+      <p class="subtitle">¡Hagamos la paz!</p>
+
+      <!-- Campo de email -->
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="correo"
+        placeholder="ejemplo@ucaldas.edu.co"
+      />
+      <small
+        *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        class="error"
+      >
+        Ingresa un email válido
+      </small>
+
+      <!-- Campo de contraseña con botón de mostrar -->
+      <label for="password">Contraseña</label>
+      <div class="password-wrapper">
+        <input
+          id="password"
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="contraseña"
+        />
+        <button
+          type="button"
+          class="toggle-password"
+          (click)="togglePassword()"
+        >👁️</button>
+      </div>
+      <small
+        *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        class="error"
+      >
+        La contraseña es obligatoria
+      </small>
+
+      <!-- Error del backend si las credenciales fallan -->
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Botones principales -->
+      <button class="btn-ingresar" type="submit" [disabled]="loginForm.invalid">Ingresar</button>
+      <button class="btn-email" type="button" disabled>continúa con el email</button>
+
+      <!-- Enlace a recuperación de contraseña (corregido) -->
+      <p class="forgot-link">
+        <a [routerLink]="'/recuperar'">¿Olvidaste tu contraseña?</a>
+      </p>
+
+      <!-- Logo institucional centrado inferior -->
+      <div class="logo">
+        <img src="assets/images/logo-universidad.png" alt="Logo institucional" />
+      </div>
+    </form>
+  </div>
+</div>

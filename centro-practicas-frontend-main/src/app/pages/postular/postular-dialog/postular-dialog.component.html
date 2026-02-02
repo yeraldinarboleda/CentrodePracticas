@@ -1,0 +1,11 @@
+<div class="modal-overlay">
+  <div class="modal-card">
+    <button class="cerrar" (click)="cerrar.emit()">×</button>
+
+    <h3>{{ proyecto.nombre }}</h3>
+    <p class="categoria">{{ proyecto.categoria }}</p>
+    <p class="descripcion">{{ proyecto.descripcion }}</p>
+
+    <button class="btn-postular" (click)="postular()">Postularme</button>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+@use 'sass:color';
+@use 'ucaldas' as ucaldas;
+
+// ==========================
+// Componentes reutilizables
+// ==========================
+
+.btn-primary {
+  background-color: ucaldas.$color-azul;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: ucaldas.$border-radius;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: color.adjust(ucaldas.$color-azul, $lightness: -5%);
+  }
+}
+
+.btn-secondary {
+  background-color: ucaldas.$color-dorado;
+  color: #000;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: ucaldas.$border-radius;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: color.adjust(ucaldas.$color-dorado, $lightness: -5%);
+  }
+}

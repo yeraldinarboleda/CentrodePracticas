@@ -1,0 +1,77 @@
+<div class="overlay-background">
+  <div class="floating-card">
+    <button class="close-button" (click)="cerrar()">✕</button>
+
+    <form class="form-section" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <h2>Crea un usuario</h2>
+      <p class="subtitle">¡Hagamos la paz!</p>
+
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre completo" />
+        <small *ngIf="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched" class="error">
+          El nombre es obligatorio
+        </small>
+      </div>
+
+
+      <div class="form-group">
+        <label for="correo">Correo</label>
+        <input id="correo" type="email" formControlName="correo" placeholder="ejemplo@ucaldas.edu.co" />
+        <small *ngIf="registerForm.get('correo')?.invalid && registerForm.get('correo')?.touched" class="error">
+          Ingresa un correo válido
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="contraseña">Contraseña</label>
+        <div class="password-wrapper">
+          <input id="contraseña" [type]="showPassword ? 'text' : 'password'" formControlName="contraseña" />
+          <button type="button" class="toggle-password" aria-label="Mostrar u ocultar contraseña" (click)="togglePassword()">👁️</button>
+        </div>
+        <small *ngIf="registerForm.get('contraseña')?.invalid && registerForm.get('contraseña')?.touched" class="error">
+          La contraseña es obligatoria
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="lugarProcedencia">Lugar de procedencia</label>
+        <input id="lugarProcedencia" type="text" formControlName="lugarProcedencia" placeholder="Ciudad o región de origen" />
+        <small *ngIf="registerForm.get('lugarProcedencia')?.invalid && registerForm.get('lugarProcedencia')?.touched" class="error">
+          Este campo es obligatorio
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="lugarResidencia">Lugar de residencia</label>
+        <input id="lugarResidencia" type="text" formControlName="lugarResidencia" placeholder="Ciudad donde vives" />
+        <small *ngIf="registerForm.get('lugarResidencia')?.invalid && registerForm.get('lugarResidencia')?.touched" class="error">
+          Este campo es obligatorio
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="institucionEducativa">Institución educativa</label>
+        <input id="institucionEducativa" type="text" formControlName="institucionEducativa" placeholder="Nombre de tu universidad" />
+        <small *ngIf="registerForm.get('institucionEducativa')?.invalid && registerForm.get('institucionEducativa')?.touched" class="error">
+          Este campo es obligatorio
+        </small>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+
+      <button class="btn-ingresar" type="submit" [disabled]="registerForm.invalid">Registrarse</button>
+      <button class="btn-email" type="button" disabled>continúa con el email</button>
+
+      <p class="login-link">
+        ¿Ya estás registrado?
+        <a (click)="irAlLogin()" class="enlace-login">Ingresar</a>
+      </p>
+    </form>
+
+    <div class="image-section">
+      <img src="./assets/images/tejiendo.png" alt="Logo Tejiendo" class="logo-top" />
+      <img src="./assets/footer/logo-tejiendo.png" alt="Logo Institucional" class="logo-bottom" />
+    </div>
+  </div>
+</div>

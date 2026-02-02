@@ -1,0 +1,76 @@
+<nav class="navbar navbar-expand-lg pt-4 pb-3"
+     [ngClass]="{ 'navbar-nosotros': isNosotrosRoute, 'navbar-bg-custom': !isNosotrosRoute }">
+  <div class="container-xl d-flex justify-content-between align-items-center w-100">
+
+    <!-- Logo institucional -->
+    <a routerLink="/" class="navbar-brand">
+      <img
+        [src]="isNosotrosRoute ? 'assets/images/logo-blanco.png' : 'assets/images/logo-universidad.png'"
+        alt="Logo Bienestar"
+        height="48"
+      />
+    </a>
+
+    <!-- Botón menú móvil -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú de navegación -->
+    <div class="collapse navbar-collapse justify-content-end" id="menuNavbar">
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item">
+          <a routerLink="/" routerLinkActive="active"
+             [ngClass]="{ 'text-white': isNosotrosRoute, 'text-dark': !isNosotrosRoute }"
+             class="nav-link">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/nosotros" routerLinkActive="active"
+             [ngClass]="{ 'text-white': isNosotrosRoute, 'text-dark': !isNosotrosRoute }"
+             class="nav-link">Nosotros</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/proyectos" routerLinkActive="active"
+             [ngClass]="{ 'text-white': isNosotrosRoute, 'text-dark': !isNosotrosRoute }"
+             class="nav-link">Proyectos</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/register" routerLinkActive="active"
+             [ngClass]="{ 'text-white': isNosotrosRoute, 'text-dark': !isNosotrosRoute }"
+             class="nav-link">Registrarse</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/login" class="btn fw-bold text-uppercase px-4"
+             [ngClass]="isNosotrosRoute ? 'btn-outline-light' : 'btn-outline-dark'">
+            Ingresar
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Línea amarilla institucional -->
+<div class="linea-amarilla-global"></div>
+
+<ul class="menu">
+  <li><a routerLink="/inicio">Inicio</a></li>
+  <li><a routerLink="/nosotros">Nosotros</a></li>
+
+  <!-- SOLO estudiante -->
+  <li *ngIf="rol === 'estudiante'">
+    <a routerLink="/documentos">Mis Documentos</a>
+  </li>
+
+  <!-- SOLO tutor -->
+  <li *ngIf="rol === 'tutor'">
+    <a routerLink="/documentos">Aprobar Documentos</a>
+  </li>
+
+  <!-- SOLO admin -->
+  <li *ngIf="rol === 'admin'">
+    <a routerLink="/usuarios">Usuarios</a>
+  </li>
+
+  <li><button (click)="logout()">Cerrar sesión</button></li>
+</ul>

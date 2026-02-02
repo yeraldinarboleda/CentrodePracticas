@@ -1,0 +1,126 @@
+.certificados-container {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #002856;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-tejiendo {
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  width: 450px;
+  height: 450px;
+  background: url('/assets/images/tejiendo.png') no-repeat center center;
+  background-size: contain;
+  opacity: 0.15; // como marca de agua
+  z-index: 0;
+}
+
+.certificados-box {
+  position: relative;
+  z-index: 1;
+  background: white;
+  border-radius: 1.5rem;
+  padding: 3rem 2.5rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.titulo {
+  color: #002856;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.subtitulo {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .archivo-btn {
+    background-color: #f6b100;
+    color: #002856;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    width: fit-content;
+
+    input[type="file"] {
+      display: none;
+    }
+
+    &:hover {
+      background-color: #e8a900;
+    }
+  }
+
+  .btn-subir {
+    background-color: #002856;
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+    width: fit-content;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #001f3c;
+    }
+
+    &:disabled {
+      background-color: #999;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.estado-certificado {
+  margin-top: 2rem;
+
+  .btn-descargar {
+    background-color: #f6b100;
+    color: #002856;
+    padding: 0.7rem 1.4rem;
+    font-weight: bold;
+    border-radius: 0.5rem;
+    text-decoration: none;
+
+    &:hover {
+      background-color: #e0a000;
+    }
+  }
+}
+.cerrar-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: #002856;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 2;
+
+  &:hover {
+    color: #f6b100;
+  }
+}

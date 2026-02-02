@@ -1,0 +1,8 @@
+<div class="card">
+  <h3>Subir documento</h3>
+
+  <input type="file" (change)="onFileSelected($event)" />
+  <button (click)="upload()">Guardar</button>
+
+  <p class="ok" *ngIf="message">{{ message }}</p>
+</div>

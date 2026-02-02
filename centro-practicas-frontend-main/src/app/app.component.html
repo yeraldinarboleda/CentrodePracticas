@@ -1,0 +1,9 @@
+<div [ngClass]="{ 'nosotros-layout': isNosotrosRoute }">
+  <app-navbar *ngIf="!hideLayout"></app-navbar>
+
+  <main class="main-layout">
+    <router-outlet></router-outlet>
+  </main>
+
+  <app-footer *ngIf="!hideLayout"></app-footer>
+</div>

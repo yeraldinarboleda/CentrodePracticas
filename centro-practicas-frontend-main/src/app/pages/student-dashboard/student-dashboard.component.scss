@@ -1,0 +1,114 @@
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+
+  .sidebar {
+    width: 250px;
+    background-color: #002856;
+    color: white;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .perfil-estudiante {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: #f6b100;
+        color: #002856;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 0.8rem;
+      }
+
+      .nombre {
+        font-weight: bold;
+        font-size: 1rem;
+        margin: 0;
+      }
+
+      .estado {
+        font-size: 0.8rem;
+        opacity: 0.8;
+        margin: 0;
+      }
+    }
+
+    nav a {
+      display: block;
+      color: white;
+      margin: 0.5rem 0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+
+      &.active,
+      &:hover {
+        color: #f6b100;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .main-panel {
+    flex: 1;
+    padding: 2rem;
+    background-color: #f8f9fa;
+
+    h2 {
+      color: #002856;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitulo {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2rem;
+    }
+
+    .card-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+
+      .card {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        width: 260px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+
+        &:hover {
+          transform: translateY(-5px);
+        }
+
+        .icon {
+          font-size: 2rem;
+          margin-bottom: 0.8rem;
+          color: #002856;
+        }
+
+        h4 {
+          margin-bottom: 0.3rem;
+          color: #002856;
+        }
+
+        p {
+          font-size: 0.9rem;
+          color: #333;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+@use 'sass:color';
+
+/* === Estilos base === */
+.navbar-bg-custom {
+  background-color: #fff4e5;
+}
+
+.linea-amarilla-global {
+  width: 90%;
+  height: 4px;
+  background-color: #f6b100;
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: width 0.3s ease-in-out;
+}
+
+.linea-amarilla-global:hover {
+  width: 95%;
+}
+
+/* === Estilo base de enlaces === */
+.nav-link {
+  position: relative;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #003865;
+  text-decoration: none;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+
+  &:hover {
+    color: color.adjust(#003865, $lightness: -10%);
+    font-weight: 600;
+  }
+
+  &.active {
+    font-weight: 700;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 3px;
+      background-color: #f6b100;
+      border-radius: 2px;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+/* === Botón INGRESAR === */
+.btn {
+  border-radius: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  padding: 0.5rem 1.5rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* === Responsive mobile spacing === */
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Espaciado adicional para evitar solapamiento en móviles */
+  .navbar-nosotros .navbar-nav {
+    padding-bottom: 2rem;
+  }
+}
+
+/* === Estilos para ruta /nosotros === */
+.navbar-nosotros {
+  background-color: #00284d !important;
+  box-shadow: none !important;
+  border: none !important;
+
+  .nav-link {
+    color: white !important;
+
+    &:hover {
+      color: #fdb813 !important;
+      font-weight: 600;
+    }
+
+    &.active {
+      color: #fdb813 !important;
+
+      &::after {
+        background-color: #fdb813;
+      }
+    }
+  }
+
+  .btn {
+    border-color: #fdb813;
+    color: #fdb813;
+    background-color: transparent;
+
+    &:hover {
+      background-color: #fdb813;
+      color: #002856;
+    }
+  }
+
+  .linea-amarilla-global {
+    background-color: #fdb813;
+  }
+
+  .navbar-toggler {
+    border-color: white !important;
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    }
+  }
+}

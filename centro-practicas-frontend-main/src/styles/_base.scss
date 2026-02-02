@@ -1,0 +1,35 @@
+@use 'ucaldas' as ucaldas;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: ucaldas.$fuente-principal;
+  background-color: ucaldas.$color-fondo-claro;
+  color: ucaldas.$color-texto;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+app-root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #00284d; // tu azul institucional
+  z-index: -1;
+}
+
+.nosotros-layout {
+  background-color: #00284d;
+}

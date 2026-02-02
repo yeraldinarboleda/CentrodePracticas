@@ -1,0 +1,28 @@
+<div class="certificados-container">
+  <!-- Imagen institucional como fondo decorativo -->
+  <div class="background-tejiendo"></div>
+
+  <!-- Tarjeta blanca institucional -->
+  <div class="certificados-box">
+    <button class="cerrar-btn" (click)="volverAlDashboard()">×</button>
+
+    <h2 class="titulo">Gestión de certificados</h2>
+    <p class="subtitulo">
+      Adjunta la evidencia de tu participación. Una vez validada, podrás descargar tu certificado oficial del Centro de Prácticas.
+    </p>
+
+    <form (submit)="subirArchivo(); $event.preventDefault()">
+      <label class="archivo-btn">
+        <input type="file" (change)="onFileSelected($event)" />
+        Seleccionar archivo
+      </label>
+
+      <button type="submit" class="btn-subir" [disabled]="!archivoSeleccionado">Subir documento</button>
+    </form>
+
+    <div *ngIf="certificadoDisponible" class="estado-certificado">
+      <p>Tu certificado está disponible:</p>
+      <a [href]="urlCertificado" class="btn-descargar" download>Descargar certificado</a>
+    </div>
+  </div>
+</div>

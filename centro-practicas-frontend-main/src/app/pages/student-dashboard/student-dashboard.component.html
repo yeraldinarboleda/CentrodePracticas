@@ -1,0 +1,46 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar">
+    <div class="perfil-estudiante">
+      <div class="avatar">
+        <span>{{ iniciales }}</span>
+      </div>
+      <div class="datos">
+        <p class="nombre">{{ nombreEstudiante }}</p>
+        <p class="estado">Practicante activo</p>
+      </div>
+    </div>
+
+    <nav>
+      <a routerLink="/student-dashboard" routerLinkActive="active">Inicio</a>
+      <a routerLink="/proyectos" routerLinkActive="active">Proyectos</a>
+      <a routerLink="/certificados" routerLinkActive="active">Certificados</a>
+      <a routerLink="/postular" routerLinkActive="active">Postular</a>
+      <a (click)="logout()">Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main class="main-panel">
+    <h2>¡Bienvenida, {{ nombreEstudiante }}!</h2>
+    <p class="subtitulo">Selecciona una opción para continuar tu proceso.</p>
+
+    <div class="card-grid">
+      <div class="card" routerLink="/proyectos">
+        <div class="icon">📂</div>
+        <h4>Proyectos</h4>
+        <p>Explora proyectos y súmate a uno.</p>
+      </div>
+
+      <div class="card" routerLink="/certificados">
+        <div class="icon">📄</div>
+        <h4>Certificados</h4>
+        <p>Sube evidencia y descarga certificados.</p>
+      </div>
+
+      <div class="card" routerLink="/postular">
+        <div class="icon">📝</div>
+        <h4>Postular</h4>
+        <p>Solicita participar en un nuevo proyecto.</p>
+      </div>
+    </div>
+  </main>
+</div>
